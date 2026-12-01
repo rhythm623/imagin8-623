@@ -1,0 +1,370 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#170609">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="IMAGIN8">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.png">
+<title>IMAGIN8 623</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+background:radial-gradient(ellipse at top,#470d18,#080808 65%);
+color:#ddd;
+font-family:Arial,sans-serif;
+min-height:100vh;
+}
+header{text-align:center;padding:30px 12px 18px}
+.logo{
+font-size:clamp(34px,9vw,58px);
+font-weight:900;
+letter-spacing:2px;
+background:linear-gradient(#fff,#888,#eee);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+.gold{
+background:linear-gradient(#fff0a0,#b8860b,#ffdb65);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+.rays{color:#e4bb50;font-size:30px}
+.slogan{
+font-size:10px;
+letter-spacing:2px;
+color:#dfbb60;
+line-height:1.8;
+}
+main{max-width:650px;margin:auto;padding:16px}
+.menu{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+}
+button{
+font:inherit;
+cursor:pointer;
+color:#eee;
+border:1px solid #8b2639;
+border-radius:14px;
+padding:15px;
+background:linear-gradient(145deg,#38101b,#141414);
+}
+.tile{min-height:125px;font-weight:bold}
+.tile span{display:block;font-size:30px;margin-bottom:10px}
+.tile small{display:block;color:#aaa;margin-top:8px;font-weight:normal}
+.active{border-color:#d4af37}
+.panel{
+background:#171315;
+border:1px solid #71303d;
+border-radius:16px;
+padding:18px;
+margin-top:15px;
+}
+h2,h3{color:#e4bb50}
+label{display:block;margin-top:16px;margin-bottom:7px;font-size:14px}
+select,input,textarea{
+width:100%;
+padding:13px;
+border:1px solid #75404a;
+border-radius:9px;
+background:#222;
+color:white;
+font-size:16px;
+}
+textarea{min-height:85px}
+.primary{
+background:linear-gradient(#f5d87b,#ac7b18);
+color:#16100a;
+font-weight:bold;
+width:100%;
+margin-top:20px;
+border:0;
+}
+.home{width:100%;margin-bottom:12px}
+.hidden{display:none}
+footer{
+text-align:center;
+padding:25px 10px;
+color:#bda15d;
+font-size:11px;
+line-height:2;
+}
+.result{
+border-left:3px solid #d4af37;
+padding:12px;
+margin-top:15px;
+background:#21191b;
+border-radius:8px;
+line-height:1.6;
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="rays">✦</div>
+<div class="logo">IMAGIN<span class="gold">8</span></div>
+<div class="gold" style="font-size:25px;font-weight:bold">623</div>
+<p class="slogan">LIMITLESS IMAGINATION.<br>ENDLESS POSSIBILITIES.</p>
+</header>
+
+<main>
+<section id="home">
+<div class="menu">
+<button class="tile active" onclick="openTheme()">
+<span>💡</span>Theme Generator
+<small>Start creating</small>
+</button>
+<button class="tile" onclick="soon('Choreography Inspiration')">
+<span>👣</span>Choreography Inspiration
+<small>Coming soon</small>
+</button>
+<button class="tile" onclick="soon('Music Finder')">
+<span>🎵</span>Music Finder
+<small>Coming soon</small>
+</button>
+<button class="tile" onclick="soon('Costume Inspiration')">
+<span>👗</span>Costume Inspiration
+<small>Coming soon</small>
+</button>
+<button class="tile" onclick="soon('Formation Generator')">
+<span>🔷</span>Formation Generator
+<small>Coming soon</small>
+</button>
+<button class="tile" onclick="soon('Creative Vault')">
+<span>🔐</span>Creative Vault
+<small>Coming soon</small>
+</button>
+<button class="tile" onclick="soon('Creative Challenge')">
+<span>⚡</span>Creative Challenge
+<small>Coming soon</small>
+</button>
+<button class="tile" onclick="soon('Show Builder')">
+<span>🎭</span>Show Builder
+<small>Coming soon</small>
+</button>
+</div>
+</section>
+
+<section id="theme" class="hidden">
+<button class="home" onclick="goHome()">⌂ Home Menu</button>
+<div class="panel">
+<h2>Theme Generator</h2>
+<p>Where imagination becomes movement.</p>
+
+<label for="mode">Creative Control</label>
+<select id="mode">
+<option>Inspire Me</option>
+<option>Develop My Idea</option>
+<option>Challenge My Creativity</option>
+<option>Surprise Me</option>
+</select>
+
+<label for="genre">Dance Genre</label>
+<select id="genre">
+<option>Contemporary</option>
+<option>Lyrical</option>
+<option>Jazz</option>
+<option>Hip Hop</option>
+<option>Ballet</option>
+<option>Tap</option>
+<option>Musical Theater</option>
+<option>Acro</option>
+<option>Open</option>
+</select>
+
+<label for="age">Age Group</label>
+<select id="age">
+<option>Mini (5-8)</option>
+<option>Junior (9-12)</option>
+<option>Teen (13-15)</option>
+<option>Senior (16-19)</option>
+<option>Adult</option>
+</select>
+
+<label for="size">Routine Size</label>
+<select id="size">
+<option>Solo</option>
+<option>Duo</option>
+<option>Trio</option>
+<option>Small Group</option>
+<option>Large Group</option>
+<option>Line</option>
+<option>Production</option>
+</select>
+
+<label for="mood">Mood</label>
+<select id="mood">
+<option>Emotional</option>
+<option>Powerful</option>
+<option>Joyful</option>
+<option>Dramatic</option>
+<option>Mysterious</option>
+<option>Inspirational</option>
+<option>Playful</option>
+</select>
+
+<label for="purpose">Performance Purpose</label>
+<select id="purpose">
+<option>Competition</option>
+<option>Recital</option>
+<option>Showcase</option>
+<option>Audition</option>
+<option>Class Combination</option>
+</select>
+
+<label for="direction">Creative Direction</label>
+<textarea id="direction" placeholder="Describe your idea, story or inspiration..."></textarea>
+
+<details style="margin-top:20px">
+<summary style="color:#e4bb50">Optional Creative Filters</summary>
+
+<label for="props">Props</label>
+<select id="props">
+<option>No preference</option>
+<option>No props</option>
+<option>Simple props</option>
+<option>Large props</option>
+</select>
+
+<label for="skill">Skill Level</label>
+<select id="skill">
+<option>Beginner</option>
+<option>Intermediate</option>
+<option>Advanced</option>
+</select>
+
+<label for="budget">Budget</label>
+<select id="budget">
+<option>Low</option>
+<option>Moderate</option>
+<option>Flexible</option>
+</select>
+
+<label for="originality">Originality</label>
+<select id="originality">
+<option>Classic</option>
+<option>Fresh interpretation</option>
+<option>Experimental</option>
+</select>
+
+<label for="duration">Duration</label>
+<select id="duration">
+<option>Under 2 minutes</option>
+<option>2-3 minutes</option>
+<option>3-5 minutes</option>
+<option>5+ minutes</option>
+</select>
+
+<label for="restrictions">Restrictions</label>
+<textarea id="restrictions" placeholder="Studio rules, movement limitations, costume requirements..."></textarea>
+</details>
+
+<button class="primary" onclick="generate()">✦ Generate My Concepts</button>
+</div>
+<div id="results"></div>
+</section>
+</main>
+
+<footer>
+IMAGIN8 623<br>
+A PROJECT 623 CREATION<br>
+v0.1.0 — Creative Foundation Edition
+</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const val=id=>$(id).value;
+
+function openTheme(){
+$('home').classList.add('hidden');
+$('theme').classList.remove('hidden');
+window.scrollTo(0,0);
+}
+function goHome(){
+$('theme').classList.add('hidden');
+$('home').classList.remove('hidden');
+window.scrollTo(0,0);
+}
+function soon(name){
+alert(name+' is coming in a future IMAGIN8 update!');
+}
+
+const ideas=[
+['Breaking the Silence','Finding the courage to express yourself','Atmospheric instrumental building to a strong climax','Contained gestures developing into expansive movement','Silver and charcoal','Begin in stillness and finish with an open reach'],
+['Beyond the Horizon','Discovering possibilities beyond familiar boundaries','Cinematic music with an uplifting progression','Traveling pathways and contrasting levels','Gold and deep blue','Begin facing away and finish looking outward'],
+['Pieces of Me','Discovering identity through different experiences','Layered instrumental with contrasting sections','Isolations evolving into connected phrases','Crimson and neutral tones','Begin with fragmented shapes and finish in a unified pose'],
+['The Invisible Thread','Exploring the connections that bring people together','Gentle strings with rhythmic accents','Reaching motifs and recurring pathways','Soft silver and burgundy','Begin separated and finish with connected shapes'],
+['Unwritten','Creating your own future instead of following expectations','Modern instrumental with a changing rhythm','Unexpected transitions and directional changes','Black with gold accents','Begin with a closed shape and finish with a confident stance'],
+['Rise Again','Finding resilience after a difficult experience','Gradual musical build with strong percussion','Low-level movement progressing toward elevation','Crimson and metallic silver','Begin grounded and finish standing tall'],
+['A World of Wonder','Rediscovering curiosity and imagination','Playful instrumental with bright accents','Quick directional changes and expressive gestures','Bright colors with gold accents','Begin with curiosity and finish with an expansive shape'],
+['Echoes','Exploring how memories influence the present','Piano and atmospheric textures','Repeated motifs with variations','Muted silver and blue','Begin with a signature gesture and return to it at the end']
+];
+
+function generate(){
+const chosen=[...ideas];
+for(let i=chosen.length-1;i>0;i--){
+const j=Math.floor(Math.random()*(i+1));
+[chosen[i],chosen[j]]=[chosen[j],chosen[i]];
+}
+const results=$('results');
+results.replaceChildren();
+
+const heading=document.createElement('h2');
+heading.textContent='Your Creative Concepts';
+results.appendChild(heading);
+
+const note=document.createElement('p');
+note.textContent='Template-based inspiration preview. Adapt every concept to your dancers and requirements.';
+results.appendChild(note);
+
+chosen.slice(0,3).forEach((idea,i)=>{
+const card=document.createElement('article');
+card.className='result';
+
+const title=document.createElement('h3');
+title.textContent=(i+1)+'. '+idea[0];
+card.appendChild(title);
+
+const fields=[
+['Story',idea[1]],
+['Genre',val('genre')],
+['Mood',val('mood')],
+['Music Direction',idea[2]],
+['Movement Inspiration',idea[3]],
+['Costume Palette',idea[4]],
+['Opening and Ending',idea[5]],
+['Staging',val('size')==='Solo'?'Explore contrasting stage zones':'Explore unison, canon and contrasting formations'],
+['Routine',val('age')+' • '+val('size')+' • '+val('purpose')],
+['Creative Mode',val('mode')],
+['Production Notes',val('skill')+' • '+val('budget')+' budget • '+val('duration')+' • '+val('props')+' • '+val('originality')],
+['Your Direction',val('direction')||'Open interpretation'],
+['Restrictions',val('restrictions')||'None specified']
+];
+
+fields.forEach(([name,value])=>{
+const p=document.createElement('p');
+const b=document.createElement('strong');
+b.textContent=name+': ';
+p.appendChild(b);
+p.appendChild(document.createTextNode(value));
+card.appendChild(p);
+});
+results.appendChild(card);
+});
+results.scrollIntoView({behavior:'smooth'});
+}
+
+if('serviceWorker' in navigator){
+navigator.serviceWorker.register('./sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>

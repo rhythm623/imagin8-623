@@ -2,7 +2,7 @@
 
 
 
-const CACHE_NAME = 'imagin8-623-v0.2.4';
+const CACHE_NAME = 'imagin8-623-v0.2.4.1';
 const FILES = [
   './',
   './index.html',

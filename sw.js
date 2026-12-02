@@ -1,7 +1,7 @@
 
 
 
-const CACHE_NAME = 'imagin8-623-v0.2.2';
+const CACHE_NAME = 'imagin8-623-v0.2.3';
 
 const FILES = [
   './',

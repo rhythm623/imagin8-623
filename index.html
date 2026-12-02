@@ -362,6 +362,9 @@ A PROJECT 623 CREATION<br>
 v0.2.0 — Musical Inspiration Edition
 </footer>
 
+
+<script src="./music-library.js"></script>
+
 <script>
 const $=id=>document.getElementById(id);
 const val=id=>$(id).value;
@@ -2076,6 +2079,53 @@ document.querySelector('footer').innerHTML =
 'v0.2.3 — Direct Music Link Edition';
 
 // END OF v0.2.3 UPGRADE
+
+// ==========================================
+// IMAGIN8 623 v0.2.4
+// MUSIC DATABASE FOUNDATION EDITION
+// ==========================================
+
+const independentLibrary =
+window.IMAGIN8MusicLibrary;
+
+if(
+independentLibrary &&
+independentLibrary.getTracks().length > 0
+){
+
+const independentTracks =
+independentLibrary.getTracks();
+
+songs.splice(
+0,
+songs.length,
+...independentTracks
+);
+
+Object.assign(
+directAppleLinks,
+independentLibrary.directAppleLinks
+);
+
+const libraryStats =
+independentLibrary.getStats();
+
+document.querySelector('footer').innerHTML =
+'IMAGIN8 623<br>'+
+'A PROJECT 623 CREATION<br>'+
+'v0.2.4 — Music Database Foundation Edition<br>'+
+libraryStats.total+' Curated Music Records<br>'+
+libraryStats.appleVerified+' Verified Apple Music Links';
+
+}else{
+
+console.warn(
+'Independent database unavailable. Using backup library.'
+);
+
+}
+
+// END OF v0.2.4 UPGRADE
 
 
 

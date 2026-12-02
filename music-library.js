@@ -157,3 +157,47 @@ track.verification.lyrics === 'verified'
 };
 
 // END OF MUSIC DATABASE FOUNDATION
+
+// ==========================================
+// IMAGIN8 623
+// MUSIC DATABASE IMPORT ENGINE
+// ==========================================
+
+function importIMAGIN8Tracks(original, expanded){
+
+const library = window.IMAGIN8MusicLibrary;
+
+library.addTracks(original.map(s => ({
+
+title: s[0],
+artist: s[1],
+category: s[2],
+moods: s[3],
+genres: s[4].replace('Hip Hop','').trim(),
+energy: s[5],
+vocals: s[6],
+tags: s[7]
+
+})));
+
+library.addTracks(expanded.map(s => ({
+
+title: s[0],
+artist: s[1],
+category: library.categories[s[2]],
+genres: s[3],
+moods: s[4],
+energy: s[5],
+vocals: s[6],
+tags: s[7]
+
+})));
+
+console.log(
+'IMAGIN8 Music Library:',
+library.getStats()
+);
+
+}
+
+// END OF MUSIC DATABASE IMPORT ENGINE

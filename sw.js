@@ -1,14 +1,16 @@
 
 
 
-const CACHE_NAME = 'imagin8-623-v0.2.3';
 
+const CACHE_NAME = 'imagin8-623-v0.2.4';
 const FILES = [
   './',
   './index.html',
+  './music-library.js',
   './manifest.json',
   './icon.png'
 ];
+
 
 self.addEventListener('install', event => {
   event.waitUntil(

@@ -818,6 +818,573 @@ results.appendChild(card);
 results.scrollIntoView({behavior:'smooth'});
 }
 
+// ==========================================
+// IMAGIN8 623 v0.2.1
+// SMART MUSIC & NAVIGATION EDITION
+// ==========================================
+
+// EXPANDED MUSIC LIBRARY
+
+const expandedTracks = [
+['The Message','Grandmaster Flash & The Furious Five',0,'Hip Hop','Powerful Dramatic','Medium','Vocals','identity struggle'],
+['Rapper’s Delight','The Sugarhill Gang',0,'Hip Hop','Joyful Playful','Medium','Vocals','celebration confidence'],
+['It’s Like That','Run-D.M.C.',0,'Hip Hop','Powerful','Fast','Vocals','strength identity'],
+['Walk This Way','Run-D.M.C.',0,'Hip Hop','Powerful Playful','Fast','Vocals','confidence freedom'],
+['Jump','Kris Kross',0,'Hip Hop','Joyful Powerful','Fast','Vocals','energy celebration'],
+['U Can’t Touch This','MC Hammer',0,'Hip Hop','Joyful Powerful','Fast','Vocals','confidence celebration'],
+['Bust a Move','Young MC',0,'Hip Hop','Playful Joyful','Fast','Vocals','confidence joy'],
+['Now That We Found Love','Heavy D & The Boyz',0,'Hip Hop','Joyful','Fast','Vocals','love celebration'],
+['The Choice Is Yours','Black Sheep',0,'Hip Hop','Powerful Playful','Medium','Vocals','choice identity'],
+['Hip Hop Hooray','Naughty by Nature',0,'Hip Hop','Joyful Powerful','Medium','Vocals','celebration connection'],
+['Can I Kick It?','A Tribe Called Quest',1,'Hip Hop','Playful Joyful','Medium','Vocals','confidence identity'],
+['Award Tour','A Tribe Called Quest',1,'Hip Hop','Joyful Powerful','Medium','Vocals','journey confidence'],
+['Rebirth of Slick (Cool Like Dat)','Digable Planets',1,'Hip Hop','Playful Mysterious','Medium','Vocals','identity creativity'],
+['They Reminisce Over You (T.R.O.Y.)','Pete Rock & C.L. Smooth',1,'Hip Hop','Emotional Inspirational','Medium','Vocals','memory friendship'],
+['Me Myself and I','De La Soul',1,'Hip Hop','Playful Joyful','Medium','Vocals','identity confidence'],
+['The World Is Yours','Nas',1,'Hip Hop','Inspirational Powerful','Medium','Vocals','dream ambition'],
+['The Light','Common',1,'Hip Hop','Emotional Inspirational','Medium','Vocals','love connection'],
+['Respiration','Black Star',1,'Hip Hop','Dramatic Mysterious','Medium','Vocals','journey identity'],
+['Work It Out','Jurassic 5',1,'Hip Hop','Inspirational Joyful','Medium','Vocals','resilience connection'],
+['Concrete Schoolyard','Jurassic 5',1,'Hip Hop','Playful Powerful','Medium','Vocals','creativity identity'],
+['The 900 Number','The 45 King',2,'Hip Hop','Playful Powerful','Fast','Instrumental','energy confidence'],
+['Apache','Incredible Bongo Band',2,'Hip Hop','Powerful Joyful','Fast','Instrumental','strength celebration'],
+['Rockit','Herbie Hancock',2,'Hip Hop','Mysterious Playful','Fast','Instrumental','technology imagination'],
+['Planet Rock','Afrika Bambaataa & Soulsonic Force',2,'Hip Hop','Powerful Playful','Fast','Vocals','future energy'],
+['Donuts (Outro)','J Dilla',2,'Hip Hop','Emotional Mysterious','Medium','Instrumental','memory reflection'],
+['Waves','J Dilla',2,'Hip Hop','Joyful Playful','Medium','Instrumental','creativity freedom'],
+['Time: The Donut of the Heart','J Dilla',2,'Hip Hop','Emotional','Medium','Instrumental','time love'],
+['Feather','Nujabes',2,'Hip Hop','Inspirational Emotional','Medium','Vocals','freedom journey'],
+['Aruarian Dance','Nujabes',2,'Hip Hop','Emotional Mysterious','Medium','Instrumental','reflection imagination'],
+['Counting Stars','Nujabes',2,'Hip Hop','Inspirational Emotional','Medium','Instrumental','dream wonder'],
+['The Next Episode','Dr. Dre featuring Snoop Dogg',0,'Hip Hop','Powerful','Medium','Vocals','confidence strength'],
+['Lose Yourself','Eminem',0,'Hip Hop','Powerful Inspirational','Building','Vocals','courage ambition'],
+['Remember the Name','Fort Minor',0,'Hip Hop','Powerful Inspirational','Medium','Vocals','strength ambition'],
+['Good Feeling','Flo Rida',0,'Hip Hop','Joyful Powerful','Fast','Vocals','celebration confidence'],
+['Express Yourself','N.W.A',0,'Hip Hop','Powerful Inspirational','Medium','Vocals','identity freedom'],
+
+// JAZZ AND TAP
+
+['Feeling Good','Nina Simone',0,'Jazz','Powerful Dramatic','Building','Vocals','freedom confidence'],
+['Fever','Peggy Lee',0,'Jazz','Mysterious Dramatic','Medium','Vocals','confidence mystery'],
+['Hit the Road Jack','Ray Charles',0,'Jazz Tap','Playful Powerful','Fast','Vocals','freedom confidence'],
+['Cheek to Cheek','Ella Fitzgerald & Louis Armstrong',1,'Jazz Tap','Joyful Emotional','Medium','Vocals','love joy'],
+['It Don’t Mean a Thing','Duke Ellington',0,'Jazz Tap','Joyful Powerful','Fast','Vocals','celebration rhythm'],
+['C Jam Blues','Duke Ellington',1,'Jazz Tap','Playful Joyful','Medium','Instrumental','creativity joy'],
+['One O’Clock Jump','Count Basie',1,'Jazz Tap','Joyful Playful','Fast','Instrumental','celebration energy'],
+['Jumpin’ at the Woodside','Count Basie',2,'Jazz Tap','Powerful Joyful','Fast','Instrumental','energy confidence'],
+['Blue Rondo à la Turk','Dave Brubeck Quartet',2,'Jazz Tap','Mysterious Playful','Fast','Instrumental','creativity imagination'],
+['Caravan','Duke Ellington',2,'Jazz Tap','Dramatic Mysterious','Medium','Instrumental','journey mystery'],
+['In the Mood','Glenn Miller',0,'Jazz Tap','Joyful Playful','Fast','Instrumental','celebration joy'],
+['Pennsylvania 6-5000','Glenn Miller',1,'Jazz Tap','Playful Joyful','Fast','Vocals','celebration joy'],
+
+// BALLET
+
+['Waltz of the Flowers','Pyotr Ilyich Tchaikovsky',0,'Ballet','Joyful Inspirational','Building','Instrumental','wonder beauty'],
+['Swan Lake: Scene','Pyotr Ilyich Tchaikovsky',0,'Ballet','Dramatic Emotional','Slow','Instrumental','love mystery'],
+['Sleeping Beauty Waltz','Pyotr Ilyich Tchaikovsky',0,'Ballet','Joyful Inspirational','Medium','Instrumental','dream wonder'],
+['Gymnopédie No. 1','Erik Satie',1,'Ballet Contemporary','Emotional Mysterious','Slow','Instrumental','reflection memory'],
+['Arabesque No. 1','Claude Debussy',1,'Ballet Contemporary','Emotional Inspirational','Medium','Instrumental','wonder freedom'],
+['The Swan','Camille Saint-Saëns',1,'Ballet Lyrical','Emotional','Slow','Instrumental','beauty reflection'],
+['Pavane','Gabriel Fauré',2,'Ballet Contemporary','Emotional Mysterious','Slow','Instrumental','memory reflection'],
+['Dance of the Knights','Sergei Prokofiev',2,'Ballet Acro','Powerful Dramatic','Medium','Instrumental','strength conflict'],
+['The Firebird: Finale','Igor Stravinsky',2,'Ballet Acro','Powerful Inspirational','Building','Instrumental','resilience wonder'],
+
+// MUSICAL THEATER
+
+['Defying Gravity','Idina Menzel & Kristin Chenoweth',0,'Musical Theater','Powerful Inspirational','Building','Vocals','freedom courage'],
+['You Can’t Stop the Beat','Hairspray Cast',0,'Musical Theater Jazz','Joyful Powerful','Fast','Vocals','celebration freedom'],
+['Seize the Day','Newsies Cast',0,'Musical Theater','Powerful Inspirational','Building','Vocals','courage unity'],
+['Revolting Children','Matilda the Musical Cast',0,'Musical Theater','Powerful Playful','Fast','Vocals','freedom courage'],
+['When I Grow Up','Matilda the Musical Cast',1,'Musical Theater Lyrical','Emotional Inspirational','Building','Vocals','dream imagination'],
+['Step in Time','Mary Poppins Cast',1,'Musical Theater Tap','Joyful Playful','Fast','Vocals','celebration energy'],
+['Forget About the Boy','Thoroughly Modern Millie Cast',1,'Musical Theater Tap','Joyful Powerful','Fast','Vocals','freedom confidence'],
+['Overture','A Chorus Line Original Broadway Cast',2,'Musical Theater Jazz','Powerful Dramatic','Building','Instrumental','ambition courage'],
+['The Jellicle Ball','Cats Original London Cast',2,'Musical Theater Jazz','Dramatic Playful','Building','Instrumental','identity mystery'],
+
+// CONTEMPORARY AND LYRICAL
+
+['Turning Page','Sleeping At Last',0,'Contemporary Lyrical','Emotional','Slow','Vocals','love connection'],
+['You Say','Lauren Daigle',0,'Lyrical Contemporary','Inspirational Emotional','Building','Vocals','identity courage'],
+['Fix You','Coldplay',0,'Lyrical Contemporary','Emotional Inspirational','Building','Vocals','hope resilience'],
+['Nuvole Bianche','Ludovico Einaudi',1,'Contemporary Lyrical Ballet','Emotional','Building','Instrumental','memory reflection'],
+['Una Mattina','Ludovico Einaudi',1,'Contemporary Lyrical','Emotional Inspirational','Medium','Instrumental','journey hope'],
+['On the Nature of Daylight','Max Richter',1,'Contemporary Lyrical','Emotional Dramatic','Slow','Instrumental','memory loss'],
+['November','Max Richter',2,'Contemporary Acro','Dramatic Emotional','Building','Instrumental','journey resilience'],
+['Your Hand in Mine','Explosions in the Sky',2,'Contemporary Lyrical','Inspirational Emotional','Building','Instrumental','friendship connection'],
+['Comptine d’un autre été: L’après-midi','Yann Tiersen',2,'Contemporary Lyrical','Emotional Mysterious','Medium','Instrumental','memory imagination'],
+
+// ACRO AND OPEN
+
+['Heart of Courage','Two Steps From Hell',0,'Acro Open','Powerful Dramatic','Building','Instrumental','courage strength'],
+['Victory','Two Steps From Hell',0,'Acro Open','Powerful Inspirational','Building','Vocals','victory resilience'],
+['Protectors of the Earth','Two Steps From Hell',1,'Acro Open','Powerful Dramatic','Building','Vocals','strength courage'],
+['Flight','Hans Zimmer',1,'Acro Open','Powerful Inspirational','Building','Instrumental','freedom journey'],
+['Cornfield Chase','Hans Zimmer',1,'Acro Contemporary Open','Inspirational Dramatic','Building','Instrumental','wonder discovery'],
+['Test Drive','John Powell',2,'Acro Open','Joyful Powerful','Building','Instrumental','freedom courage'],
+['Forbidden Friendship','John Powell',2,'Acro Contemporary Open','Emotional Inspirational','Building','Instrumental','friendship connection'],
+['The Ecstasy of Gold','Ennio Morricone',2,'Acro Open','Dramatic Powerful','Building','Vocals','journey ambition']
+];
+
+expandedTracks.forEach(track=>{
+songs.push({
+id:songs.length,
+title:track[0],
+artist:track[1],
+category:categories[track[2]],
+genres:track[3],
+moods:track[4],
+energy:track[5],
+vocals:track[6],
+tags:track[7]
+});
+});
+
+// Remove misleading Hip Hop classifications
+// from the original pop selections.
+
+songs.forEach(song=>{
+if(song.id<45){
+song.genres=song.genres.replace('Hip Hop','').trim();
+}
+});
+
+// STRICT GENRE MATCHING
+
+function matchesGenre(song,genre){
+if(genre==='Open')return true;
+return song.genres.includes(genre);
+}
+
+// YOUNGER DANCER PROTECTION
+// Vocals remain unverified. Younger dancers
+// receive instrumental selections only.
+
+function eligibleSong(song,filters){
+
+if(!matchesGenre(song,filters.genre)){
+return false;
+}
+
+if(filters.vocals!=='Any' &&
+song.vocals!==filters.vocals){
+return false;
+}
+
+const young=filters.age.startsWith('Mini') ||
+filters.age.startsWith('Junior');
+
+if(young && song.vocals!=='Instrumental'){
+return false;
+}
+
+return true;
+}
+
+// NAVIGATION STYLING
+
+const upgradeStyle=document.createElement('style');
+
+upgradeStyle.textContent=`
+html{
+scroll-behavior:smooth;
+}
+body{
+padding-bottom:80px;
+}
+.bottomNav{
+display:grid;
+gap:10px;
+margin-top:24px;
+}
+.bottomNav button{
+width:100%;
+border-color:#d4af37;
+}
+.floatingNav{
+position:fixed;
+bottom:calc(15px + env(safe-area-inset-bottom));
+right:12px;
+display:flex;
+gap:8px;
+z-index:1000;
+}
+.floatingNav button{
+padding:10px 13px;
+border:1px solid #d4af37;
+background:#211719;
+color:#f5d87b;
+font-size:12px;
+font-weight:bold;
+box-shadow:0 4px 15px #0008;
+}
+.floatingNav.hidden{
+display:none;
+}
+button:disabled{
+opacity:.55;
+cursor:default;
+}
+`;
+
+document.head.appendChild(upgradeStyle);
+
+function backToTop(){
+window.scrollTo({
+top:0,
+behavior:'smooth'
+});
+}
+
+function addBottomNavigation(id){
+
+const nav=element('div',undefined,'bottomNav');
+
+const top=element('button','↑ Back to Top');
+top.onclick=backToTop;
+
+const home=element('button','⌂ Home Menu');
+home.onclick=goHome;
+
+nav.append(top,home);
+$(id).appendChild(nav);
+}
+
+addBottomNavigation('theme');
+addBottomNavigation('music');
+
+const floating=element(
+'div',undefined,'floatingNav hidden'
+);
+
+const floatingTop=element('button','↑ Top');
+floatingTop.setAttribute('aria-label','Back to Top');
+floatingTop.onclick=backToTop;
+
+const floatingHome=element('button','⌂ Home');
+floatingHome.onclick=goHome;
+
+floating.append(floatingTop,floatingHome);
+document.body.appendChild(floating);
+
+function updateFloatingNavigation(){
+const onHome=!$('home').classList.contains('hidden');
+
+floating.classList.toggle(
+'hidden',
+onHome || window.scrollY<250
+);
+}
+
+window.addEventListener(
+'scroll',
+updateFloatingNavigation,
+{passive:true}
+);
+
+showPage=function(id){
+
+['home','theme','music'].forEach(page=>{
+$(page).classList.toggle('hidden',page!==id);
+});
+
+window.scrollTo({
+top:0,
+behavior:'instant'
+});
+
+updateFloatingNavigation();
+};
+
+// APPLE MUSIC TRACK LOOKUP
+
+const appleCache=new Map();
+
+function normalizeTrack(value){
+return value.toLowerCase()
+.normalize('NFD')
+.replace(/[\u0300-\u036f]/g,'')
+.replace(/[^a-z0-9]/g,'');
+}
+
+async function openAppleTrack(song){
+
+const key=song.title+' '+song.artist;
+const query=encodeURIComponent(key);
+
+const fallback=
+'https://music.apple.com/us/search?term='+query;
+
+const tab=window.open('about:blank','_blank');
+
+if(!tab){
+window.location.href=fallback;
+return;
+}
+
+try{
+tab.opener=null;
+tab.document.body.textContent=
+'Finding your Apple Music track...';
+
+if(appleCache.has(key)){
+tab.location.href=appleCache.get(key);
+return;
+}
+
+const controller=new AbortController();
+
+const timer=setTimeout(()=>{
+controller.abort();
+},5000);
+
+let response;
+
+try{
+response=await fetch(
+'https://itunes.apple.com/search?term='+query+
+'&country=US&entity=song&limit=25',
+{signal:controller.signal}
+);
+}finally{
+clearTimeout(timer);
+}
+
+if(!response.ok){
+throw new Error('Search unavailable');
+}
+
+const data=await response.json();
+
+const exact=(data.results||[]).find(track=>
+normalizeTrack(track.trackName||'')===
+normalizeTrack(song.title) &&
+normalizeTrack(track.artistName||'')===
+normalizeTrack(song.artist) &&
+track.trackViewUrl
+);
+
+const url=exact?exact.trackViewUrl:fallback;
+
+if(exact){
+appleCache.set(key,url);
+}
+
+tab.location.href=url;
+
+}catch(error){
+tab.location.href=fallback;
+}
+}
+
+// UPGRADED SONG CARDS
+
+const originalSongCard=createSongCard;
+
+createSongCard=function(song,theme,filters){
+
+const card=originalSongCard(song,theme,filters);
+
+const classification=element(
+'p','Dance compatibility: '+song.genres
+);
+
+card.insertBefore(
+classification,
+card.querySelector('.links')
+);
+
+if(song.vocals==='Vocals'){
+card.insertBefore(
+element('p',
+'Lyrics and recording version require review.',
+'notice'),
+card.querySelector('.links')
+);
+}
+
+const apple=card.querySelector('.apple');
+
+apple.addEventListener('click',event=>{
+event.preventDefault();
+
+if(!navigator.onLine){
+alert('Apple Music requires internet access.');
+return;
+}
+
+openAppleTrack(song);
+});
+
+return card;
+};
+
+// UPGRADED MUSIC RECOMMENDATION ENGINE
+
+renderMusic=function(parent,theme,filters){
+
+const box=element('div',undefined,'musicBox');
+
+box.appendChild(element(
+'h3','🎵 Your Musical Inspiration'
+));
+
+box.appendChild(element(
+'p','Smart Genre Matching: '+filters.genre
+));
+
+box.appendChild(element(
+'div',
+'Genre compatibility is required. Mini and Junior recommendations are instrumental only in this edition. All recordings, including instrumentals, require teacher review. Music links require internet access.',
+'notice'
+));
+
+const used=new Set();
+
+const eligible=songs.filter(song=>
+eligibleSong(song,filters)
+);
+
+const groups=categories.map(category=>{
+
+const section=element(
+'div',undefined,'category'
+);
+
+section.appendChild(element('h4',category));
+
+const list=element('div');
+section.appendChild(list);
+
+const more=element(
+'button','Discover More '+category,'more'
+);
+
+section.appendChild(more);
+box.appendChild(section);
+
+return {category,list,more};
+
+});
+
+function available(category){
+
+return shuffle(eligible)
+.filter(song=>song.category===category)
+.filter(song=>!used.has(song.id))
+.sort((a,b)=>
+score(b,theme,filters)-score(a,theme,filters)
+);
+
+}
+
+const allMore=element(
+'button','✦ Discover More Songs','primary'
+);
+
+function refreshButtons(){
+
+groups.forEach(group=>{
+
+if(!available(group.category).length){
+
+group.more.disabled=true;
+group.more.textContent='All matching songs shown';
+
+}
+
+});
+
+if(groups.every(group=>
+!available(group.category).length
+)){
+
+allMore.disabled=true;
+allMore.textContent='All matching songs shown';
+
+}
+
+}
+
+function addSongs(group,count){
+
+const matches=available(group.category)
+.slice(0,count);
+
+matches.forEach(song=>{
+
+used.add(song.id);
+
+group.list.appendChild(
+createSongCard(song,theme,filters)
+);
+
+});
+
+if(!matches.length &&
+!group.list.children.length){
+
+group.list.appendChild(element(
+'p',
+'No songs in this category match your current filters.'
+));
+
+}
+
+refreshButtons();
+
+}
+
+groups.forEach(group=>{
+
+group.more.onclick=()=>{
+addSongs(group,5);
+};
+
+addSongs(group,5);
+
+});
+
+allMore.onclick=()=>{
+
+groups.forEach(group=>{
+addSongs(group,5);
+});
+
+};
+
+box.appendChild(allMore);
+
+if(!eligible.length){
+
+box.appendChild(element(
+'div',
+'No matching songs found. Try a different genre, age group or music preference.',
+'notice'
+));
+
+}
+
+box.appendChild(element(
+'p',
+eligible.length+
+' tracks match your genre, age and vocal preferences. Library: '+
+songs.length+
+' curated tracks. Category labels are editorial selections.'
+));
+
+parent.appendChild(box);
+
+};
+
+// UPDATE VERSION
+
+document.querySelector('footer').innerHTML=
+'IMAGIN8 623<br>'+
+'A PROJECT 623 CREATION<br>'+
+'v0.2.1 — Smart Music & Navigation Edition';
+
+// END OF v0.2.1 UPGRADE
+
 if('serviceWorker' in navigator){
 navigator.serviceWorker.register('./sw.js').catch(()=>{});
 }

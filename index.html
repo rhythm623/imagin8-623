@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -67,7 +68,7 @@ border-radius:16px;
 padding:18px;
 margin-top:15px;
 }
-h2,h3{color:#e4bb50}
+h2,h3,h4{color:#e4bb50}
 label{display:block;margin-top:16px;margin-bottom:7px;font-size:14px}
 select,input,textarea{
 width:100%;
@@ -104,6 +105,44 @@ background:#21191b;
 border-radius:8px;
 line-height:1.6;
 }
+.song{
+background:#141414;
+border:1px solid #53313a;
+border-radius:12px;
+padding:13px;
+margin:10px 0;
+}
+.song strong{color:#f2d479}
+.artist{color:#bbb;font-size:14px}
+.song p{font-size:13px;margin:8px 0}
+.links{display:flex;gap:7px;flex-wrap:wrap}
+.links a{
+text-decoration:none;
+font-size:12px;
+padding:9px;
+border-radius:8px;
+color:#fff;
+background:#333;
+}
+.links .spotify{background:#145c32}
+.links .apple{background:#8e2347}
+.links .youtube{background:#941e27}
+.notice{
+font-size:12px;
+color:#e4c87d;
+line-height:1.6;
+padding:12px;
+background:#302619;
+border-radius:9px;
+}
+.musicBox{
+margin-top:20px;
+padding-top:12px;
+border-top:1px solid #8b6633;
+}
+.more{width:100%;margin-top:12px}
+.category{margin-top:20px}
+summary{cursor:pointer;color:#e4bb50}
 </style>
 </head>
 <body>
@@ -118,43 +157,53 @@ line-height:1.6;
 <main>
 <section id="home">
 <div class="menu">
+
 <button class="tile active" onclick="openTheme()">
 <span>💡</span>Theme Generator
-<small>Start creating</small>
+<small>Concepts + automatic music</small>
 </button>
+
 <button class="tile" onclick="soon('Choreography Inspiration')">
 <span>👣</span>Choreography Inspiration
 <small>Coming soon</small>
 </button>
-<button class="tile" onclick="soon('Music Finder')">
+
+<button class="tile active" onclick="openMusic()">
 <span>🎵</span>Music Finder
-<small>Coming soon</small>
+<small>Discover your soundtrack</small>
 </button>
+
 <button class="tile" onclick="soon('Costume Inspiration')">
 <span>👗</span>Costume Inspiration
 <small>Coming soon</small>
 </button>
+
 <button class="tile" onclick="soon('Formation Generator')">
 <span>🔷</span>Formation Generator
 <small>Coming soon</small>
 </button>
+
 <button class="tile" onclick="soon('Creative Vault')">
 <span>🔐</span>Creative Vault
 <small>Coming soon</small>
 </button>
+
 <button class="tile" onclick="soon('Creative Challenge')">
 <span>⚡</span>Creative Challenge
 <small>Coming soon</small>
 </button>
+
 <button class="tile" onclick="soon('Show Builder')">
 <span>🎭</span>Show Builder
 <small>Coming soon</small>
 </button>
+
 </div>
 </section>
 
 <section id="theme" class="hidden">
 <button class="home" onclick="goHome()">⌂ Home Menu</button>
+
 <div class="panel">
 <h2>Theme Generator</h2>
 <p>Where imagination becomes movement.</p>
@@ -168,48 +217,16 @@ line-height:1.6;
 </select>
 
 <label for="genre">Dance Genre</label>
-<select id="genre">
-<option>Contemporary</option>
-<option>Lyrical</option>
-<option>Jazz</option>
-<option>Hip Hop</option>
-<option>Ballet</option>
-<option>Tap</option>
-<option>Musical Theater</option>
-<option>Acro</option>
-<option>Open</option>
-</select>
+<select id="genre"></select>
 
 <label for="age">Age Group</label>
-<select id="age">
-<option>Mini (5-8)</option>
-<option>Junior (9-12)</option>
-<option>Teen (13-15)</option>
-<option>Senior (16-19)</option>
-<option>Adult</option>
-</select>
+<select id="age"></select>
 
 <label for="size">Routine Size</label>
-<select id="size">
-<option>Solo</option>
-<option>Duo</option>
-<option>Trio</option>
-<option>Small Group</option>
-<option>Large Group</option>
-<option>Line</option>
-<option>Production</option>
-</select>
+<select id="size"></select>
 
 <label for="mood">Mood</label>
-<select id="mood">
-<option>Emotional</option>
-<option>Powerful</option>
-<option>Joyful</option>
-<option>Dramatic</option>
-<option>Mysterious</option>
-<option>Inspirational</option>
-<option>Playful</option>
-</select>
+<select id="mood"></select>
 
 <label for="purpose">Performance Purpose</label>
 <select id="purpose">
@@ -224,7 +241,7 @@ line-height:1.6;
 <textarea id="direction" placeholder="Describe your idea, story or inspiration..."></textarea>
 
 <details style="margin-top:20px">
-<summary style="color:#e4bb50">Optional Creative Filters</summary>
+<summary>Optional Creative Filters</summary>
 
 <label for="props">Props</label>
 <select id="props">
@@ -267,71 +284,479 @@ line-height:1.6;
 <textarea id="restrictions" placeholder="Studio rules, movement limitations, costume requirements..."></textarea>
 </details>
 
-<button class="primary" onclick="generate()">✦ Generate My Concepts</button>
+<label for="themeTempo">Music Energy</label>
+<select id="themeTempo">
+<option>Any</option>
+<option>Slow</option>
+<option>Medium</option>
+<option>Fast</option>
+<option>Building</option>
+</select>
+
+<label for="themeVocals">Music Preference</label>
+<select id="themeVocals">
+<option>Any</option>
+<option>Instrumental</option>
+<option>Vocals</option>
+</select>
+
+<button class="primary" onclick="generate()">
+✦ Generate My Concepts + Music
+</button>
 </div>
+
 <div id="results"></div>
 </section>
+
+<section id="music" class="hidden">
+<button class="home" onclick="goHome()">⌂ Home Menu</button>
+
+<div class="panel">
+<h2>🎵 Music Finder</h2>
+<p>Find the soundtrack to your imagination.</p>
+
+<label for="musicTheme">Theme or Story</label>
+<textarea id="musicTheme" placeholder="Freedom, friendship, resilience, mystery..."></textarea>
+
+<label for="musicGenre">Dance Genre</label>
+<select id="musicGenre"></select>
+
+<label for="musicAge">Age Group</label>
+<select id="musicAge"></select>
+
+<label for="musicSize">Routine Size</label>
+<select id="musicSize"></select>
+
+<label for="musicMood">Mood</label>
+<select id="musicMood"></select>
+
+<label for="musicTempo">Music Energy</label>
+<select id="musicTempo">
+<option>Any</option>
+<option>Slow</option>
+<option>Medium</option>
+<option>Fast</option>
+<option>Building</option>
+</select>
+
+<label for="musicVocals">Music Preference</label>
+<select id="musicVocals">
+<option>Any</option>
+<option>Instrumental</option>
+<option>Vocals</option>
+</select>
+
+<button class="primary" onclick="findMusic()">
+✦ Find My Music
+</button>
+</div>
+
+<div id="musicResults"></div>
+</section>
+
 </main>
 
 <footer>
 IMAGIN8 623<br>
 A PROJECT 623 CREATION<br>
-v0.1.0 — Creative Foundation Edition
+v0.2.0 — Musical Inspiration Edition
 </footer>
 
 <script>
 const $=id=>document.getElementById(id);
 const val=id=>$(id).value;
 
-function openTheme(){
-$('home').classList.add('hidden');
-$('theme').classList.remove('hidden');
+const genres=[
+'Contemporary','Lyrical','Jazz','Hip Hop',
+'Ballet','Tap','Musical Theater','Acro','Open'
+];
+
+const ages=[
+'Mini (5-8)','Junior (9-12)','Teen (13-15)',
+'Senior (16-19)','Adult'
+];
+
+const sizes=[
+'Solo','Duo','Trio','Small Group',
+'Large Group','Line','Production'
+];
+
+const moods=[
+'Emotional','Powerful','Joyful','Dramatic',
+'Mysterious','Inspirational','Playful'
+];
+
+function fill(id,options){
+options.forEach(value=>{
+const option=document.createElement('option');
+option.textContent=value;
+$(id).appendChild(option);
+});
+}
+
+fill('genre',genres);
+fill('musicGenre',genres);
+fill('age',ages);
+fill('musicAge',ages);
+fill('size',sizes);
+fill('musicSize',sizes);
+fill('mood',moods);
+fill('musicMood',moods);
+
+function showPage(id){
+['home','theme','music'].forEach(page=>{
+$(page).classList.toggle('hidden',page!==id);
+});
 window.scrollTo(0,0);
 }
-function goHome(){
-$('theme').classList.add('hidden');
-$('home').classList.remove('hidden');
-window.scrollTo(0,0);
-}
+
+function openTheme(){showPage('theme')}
+function openMusic(){showPage('music')}
+function goHome(){showPage('home')}
+
 function soon(name){
 alert(name+' is coming in a future IMAGIN8 update!');
 }
 
 const ideas=[
-['Breaking the Silence','Finding the courage to express yourself','Atmospheric instrumental building to a strong climax','Contained gestures developing into expansive movement','Silver and charcoal','Begin in stillness and finish with an open reach'],
-['Beyond the Horizon','Discovering possibilities beyond familiar boundaries','Cinematic music with an uplifting progression','Traveling pathways and contrasting levels','Gold and deep blue','Begin facing away and finish looking outward'],
-['Pieces of Me','Discovering identity through different experiences','Layered instrumental with contrasting sections','Isolations evolving into connected phrases','Crimson and neutral tones','Begin with fragmented shapes and finish in a unified pose'],
-['The Invisible Thread','Exploring the connections that bring people together','Gentle strings with rhythmic accents','Reaching motifs and recurring pathways','Soft silver and burgundy','Begin separated and finish with connected shapes'],
-['Unwritten','Creating your own future instead of following expectations','Modern instrumental with a changing rhythm','Unexpected transitions and directional changes','Black with gold accents','Begin with a closed shape and finish with a confident stance'],
-['Rise Again','Finding resilience after a difficult experience','Gradual musical build with strong percussion','Low-level movement progressing toward elevation','Crimson and metallic silver','Begin grounded and finish standing tall'],
-['A World of Wonder','Rediscovering curiosity and imagination','Playful instrumental with bright accents','Quick directional changes and expressive gestures','Bright colors with gold accents','Begin with curiosity and finish with an expansive shape'],
-['Echoes','Exploring how memories influence the present','Piano and atmospheric textures','Repeated motifs with variations','Muted silver and blue','Begin with a signature gesture and return to it at the end']
+['Breaking the Silence','Finding the courage to express yourself','Atmospheric instrumental building to a strong climax','Contained gestures developing into expansive movement','Silver and charcoal','Begin in stillness and finish with an open reach','courage freedom identity'],
+['Beyond the Horizon','Discovering possibilities beyond familiar boundaries','Cinematic music with an uplifting progression','Traveling pathways and contrasting levels','Gold and deep blue','Begin facing away and finish looking outward','journey discovery hope'],
+['Pieces of Me','Discovering identity through different experiences','Layered instrumental with contrasting sections','Isolations evolving into connected phrases','Crimson and neutral tones','Begin with fragmented shapes and finish in a unified pose','identity reflection memory'],
+['The Invisible Thread','Exploring the connections that bring people together','Gentle strings with rhythmic accents','Reaching motifs and recurring pathways','Soft silver and burgundy','Begin separated and finish with connected shapes','love friendship connection'],
+['Unwritten','Creating your own future instead of following expectations','Modern instrumental with a changing rhythm','Unexpected transitions and directional changes','Black with gold accents','Begin with a closed shape and finish with a confident stance','freedom courage hope'],
+['Rise Again','Finding resilience after a difficult experience','Gradual musical build with strong percussion','Low-level movement progressing toward elevation','Crimson and metallic silver','Begin grounded and finish standing tall','resilience strength courage'],
+['A World of Wonder','Rediscovering curiosity and imagination','Playful instrumental with bright accents','Quick directional changes and expressive gestures','Bright colors with gold accents','Begin with curiosity and finish with an expansive shape','wonder joy discovery'],
+['Echoes','Exploring how memories influence the present','Piano and atmospheric textures','Repeated motifs with variations','Muted silver and blue','Begin with a signature gesture and return to it at the end','memory reflection nostalgia']
 ];
 
-function generate(){
-const chosen=[...ideas];
-for(let i=chosen.length-1;i>0;i--){
+// Curated music library.
+// Category labels are editorial, not live popularity rankings.
+// Lyrics and recording versions are not independently verified.
+// Format: title, artist, category, moods, genres,
+// energy, vocal type, theme tags.
+
+const rawSongs=[
+
+['Rise Up','Andra Day','Popular Picks','Emotional Inspirational Powerful','Lyrical Contemporary','Building','Vocals','resilience courage hope strength'],
+['Unstoppable','Sia','Popular Picks','Powerful Inspirational','Jazz Contemporary Acro','Building','Vocals','strength courage freedom'],
+['A Million Dreams','Ziv Zaifman, Hugh Jackman and Michelle Williams','Popular Picks','Inspirational Emotional','Musical Theater Lyrical','Building','Vocals','dream wonder imagination hope'],
+['This Is Me','Keala Settle','Popular Picks','Powerful Inspirational','Musical Theater Jazz Contemporary','Building','Vocals','identity courage freedom'],
+['Count on Me','Bruno Mars','Popular Picks','Joyful Emotional','Jazz Lyrical','Medium','Vocals','friendship connection love'],
+['Try Everything','Shakira','Popular Picks','Joyful Inspirational','Jazz Hip Hop','Fast','Vocals','resilience discovery courage'],
+['Happy','Pharrell Williams','Popular Picks','Joyful Playful','Jazz Hip Hop Tap','Fast','Vocals','joy celebration'],
+['Firework','Katy Perry','Popular Picks','Powerful Inspirational','Jazz Contemporary','Building','Vocals','identity courage strength'],
+['Brave','Sara Bareilles','Popular Picks','Inspirational Joyful','Jazz Lyrical','Medium','Vocals','courage identity freedom'],
+['Roar','Katy Perry','Popular Picks','Powerful Inspirational','Jazz Hip Hop','Medium','Vocals','strength courage resilience'],
+['A Thousand Years','Christina Perri','Popular Picks','Emotional','Lyrical Ballet Contemporary','Slow','Vocals','love connection memory'],
+['Better When I’m Dancin’','Meghan Trainor','Popular Picks','Joyful Playful','Jazz Tap Hip Hop','Fast','Vocals','joy confidence celebration'],
+['Experience','Ludovico Einaudi','Popular Picks','Emotional Dramatic','Contemporary Ballet Acro','Building','Instrumental','journey memory resilience'],
+['River Flows in You','Yiruma','Popular Picks','Emotional','Ballet Lyrical Contemporary','Slow','Instrumental','love memory reflection'],
+['Time','Hans Zimmer','Popular Picks','Dramatic Powerful','Contemporary Acro Open','Building','Instrumental','journey courage memory'],
+
+['Saturn','Sleeping At Last','Hidden Gems','Emotional Inspirational','Contemporary Lyrical','Building','Vocals','wonder memory discovery'],
+['Anchor','Novo Amor','Hidden Gems','Emotional Mysterious','Contemporary Lyrical','Slow','Vocals','connection reflection memory'],
+['Carry You','RY X','Hidden Gems','Emotional Dramatic','Contemporary Lyrical','Slow','Vocals','love connection reflection'],
+['Light','Sleeping At Last','Hidden Gems','Emotional Inspirational','Lyrical Contemporary','Slow','Vocals','love hope connection'],
+['Breathe','Fleurie','Hidden Gems','Dramatic Emotional','Contemporary Lyrical','Building','Vocals','courage resilience reflection'],
+['Bloom','The Paper Kites','Hidden Gems','Emotional Joyful','Lyrical Contemporary','Slow','Vocals','love connection discovery'],
+['Old Pine','Ben Howard','Hidden Gems','Inspirational Emotional','Contemporary Lyrical','Medium','Vocals','journey friendship memory'],
+['Hoppípolla','Sigur Rós','Hidden Gems','Joyful Inspirational','Contemporary Open','Building','Vocals','wonder joy discovery'],
+['To Build a Home','The Cinematic Orchestra','Hidden Gems','Emotional Dramatic','Contemporary Lyrical','Building','Vocals','memory love connection'],
+['Holocene','Bon Iver','Hidden Gems','Emotional Mysterious','Contemporary Lyrical','Slow','Vocals','reflection identity memory'],
+['Ambre','Nils Frahm','Hidden Gems','Emotional Mysterious','Ballet Contemporary','Slow','Instrumental','memory reflection'],
+['Near Light','Ólafur Arnalds','Hidden Gems','Mysterious Emotional','Contemporary Ballet','Building','Instrumental','discovery reflection journey'],
+['We Move Lightly','Dustin O’Halloran','Hidden Gems','Emotional','Ballet Lyrical Contemporary','Slow','Instrumental','connection memory reflection'],
+['Saman','Ólafur Arnalds','Hidden Gems','Emotional Mysterious','Ballet Contemporary','Slow','Instrumental','reflection memory'],
+['First Breath After Coma','Explosions in the Sky','Hidden Gems','Inspirational Powerful','Contemporary Acro Open','Building','Instrumental','resilience journey strength'],
+
+['Arrival of the Birds','The Cinematic Orchestra','Unexpected Choices','Inspirational Emotional','Ballet Contemporary Acro','Building','Instrumental','wonder discovery freedom'],
+['Outro','M83','Unexpected Choices','Dramatic Powerful','Contemporary Acro Open','Building','Vocals','journey freedom strength'],
+['A Walk','Tycho','Unexpected Choices','Joyful Mysterious','Contemporary Jazz Open','Medium','Instrumental','journey discovery'],
+['The Aquarium','Camille Saint-Saëns','Unexpected Choices','Mysterious Playful','Ballet Contemporary','Slow','Instrumental','wonder imagination mystery'],
+['The Typewriter','Leroy Anderson','Unexpected Choices','Playful Joyful','Tap Jazz Musical Theater','Fast','Instrumental','creativity joy imagination'],
+['The Syncopated Clock','Leroy Anderson','Unexpected Choices','Playful Joyful','Tap Jazz Ballet','Medium','Instrumental','time wonder imagination'],
+['In the Hall of the Mountain King','Edvard Grieg','Unexpected Choices','Dramatic Mysterious','Ballet Acro Jazz','Building','Instrumental','mystery courage journey'],
+['Sing Sing Sing','Benny Goodman','Unexpected Choices','Powerful Joyful','Jazz Tap','Fast','Instrumental','celebration strength joy'],
+['Take Five','Dave Brubeck Quartet','Unexpected Choices','Playful Mysterious','Jazz Tap Contemporary','Medium','Instrumental','identity creativity discovery'],
+['Clair de Lune','Claude Debussy','Unexpected Choices','Emotional Mysterious','Ballet Lyrical Contemporary','Slow','Instrumental','memory wonder reflection'],
+['The Entertainer','Scott Joplin','Unexpected Choices','Playful Joyful','Tap Jazz Musical Theater','Medium','Instrumental','joy imagination'],
+['Married Life','Michael Giacchino','Unexpected Choices','Joyful Emotional','Ballet Lyrical Musical Theater','Medium','Instrumental','love memory connection'],
+['The Pink Panther Theme','Henry Mancini','Unexpected Choices','Mysterious Playful','Jazz Tap Musical Theater','Medium','Instrumental','mystery imagination'],
+['Linus and Lucy','Vince Guaraldi Trio','Unexpected Choices','Playful Joyful','Jazz Tap','Fast','Instrumental','friendship joy celebration'],
+['Dance of the Sugar Plum Fairy','Pyotr Ilyich Tchaikovsky','Unexpected Choices','Mysterious Playful','Ballet Jazz','Medium','Instrumental','wonder imagination mystery']
+
+];
+
+const songs=rawSongs.map((s,i)=>({
+id:i,
+title:s[0],
+artist:s[1],
+category:s[2],
+moods:s[3],
+genres:s[4],
+energy:s[5],
+vocals:s[6],
+tags:s[7]
+}));
+
+const categories=[
+'Popular Picks',
+'Hidden Gems',
+'Unexpected Choices'
+];
+
+function shuffle(array){
+const result=[...array];
+for(let i=result.length-1;i>0;i--){
 const j=Math.floor(Math.random()*(i+1));
-[chosen[i],chosen[j]]=[chosen[j],chosen[i]];
+[result[i],result[j]]=[result[j],result[i]];
 }
+return result;
+}
+
+function element(tag,text,className){
+const el=document.createElement(tag);
+if(text!==undefined)el.textContent=text;
+if(className)el.className=className;
+return el;
+}
+
+function field(parent,name,value){
+const p=element('p');
+p.appendChild(element('strong',name+': '));
+p.appendChild(document.createTextNode(value));
+parent.appendChild(p);
+}
+
+function getFilters(prefix){
+if(prefix==='theme'){
+return {
+genre:val('genre'),
+age:val('age'),
+size:val('size'),
+mood:val('mood'),
+tempo:val('themeTempo'),
+vocals:val('themeVocals')
+};
+}
+return {
+genre:val('musicGenre'),
+age:val('musicAge'),
+size:val('musicSize'),
+mood:val('musicMood'),
+tempo:val('musicTempo'),
+vocals:val('musicVocals')
+};
+}
+
+function themeMatches(song,theme){
+const words=theme.toLowerCase().match(/[a-z]+/g)||[];
+const tags=song.tags.split(' ');
+return tags.filter(tag=>words.includes(tag));
+}
+
+function score(song,theme,filters){
+let points=0;
+
+if(song.moods.includes(filters.mood))points+=5;
+
+if(filters.genre==='Open'||
+song.genres.includes(filters.genre))points+=4;
+
+if(filters.tempo!=='Any'&&
+song.energy===filters.tempo)points+=4;
+
+points+=themeMatches(song,theme).length*4;
+
+if(filters.age.startsWith('Mini')||
+filters.age.startsWith('Junior')){
+if(song.vocals==='Instrumental')points+=4;
+}
+
+if(['Large Group','Line','Production'].includes(filters.size)&&
+['Building','Fast'].includes(song.energy)){
+points+=2;
+}
+
+return points;
+}
+
+function songReason(song,theme,filters){
+const reasons=[];
+const matches=themeMatches(song,theme);
+
+if(matches.length){
+reasons.push('Theme connection: '+matches.join(', ')+'.');
+}
+
+if(song.moods.includes(filters.mood)){
+reasons.push('Matches your '+filters.mood.toLowerCase()+' mood.');
+}
+
+if(song.genres.includes(filters.genre)){
+reasons.push('Suggested for '+filters.genre+' movement.');
+}
+
+if(!reasons.length){
+reasons.push('An alternative creative direction to explore.');
+}
+
+return reasons.join(' ');
+}
+
+function createSongCard(song,theme,filters){
+const card=element('div',undefined,'song');
+
+card.appendChild(element('strong',song.title));
+card.appendChild(element('div',song.artist,'artist'));
+
+card.appendChild(element('p',
+song.vocals+' • '+song.energy+' energy'));
+
+card.appendChild(element('p',
+songReason(song,theme,filters)));
+
+let movement='Explore phrasing and musical accents.';
+
+if(song.energy==='Building'){
+movement='Start with contained movement and expand toward the musical climax.';
+}
+if(song.energy==='Slow'){
+movement='Explore sustained movement, breath and expressive transitions.';
+}
+if(song.energy==='Fast'){
+movement='Explore rhythmic footwork, sharp accents and dynamic transitions.';
+}
+if(song.energy==='Medium'){
+movement='Explore groove, contrasting textures and rhythmic pathways.';
+}
+
+field(card,'Movement idea',movement);
+
+const links=element('div',undefined,'links');
+const query=encodeURIComponent(song.title+' '+song.artist);
+
+const platforms=[
+['Spotify','https://open.spotify.com/search/'+query,'spotify'],
+['Apple Music','https://music.apple.com/us/search?term='+query,'apple'],
+['YouTube','https://www.youtube.com/results?search_query='+query,'youtube']
+];
+
+platforms.forEach(([name,url,style])=>{
+const a=element('a',name,style);
+a.href=url;
+a.target='_blank';
+a.rel='noopener noreferrer';
+links.appendChild(a);
+});
+
+card.appendChild(links);
+return card;
+}
+
+function renderMusic(parent,theme,filters){
+const box=element('div',undefined,'musicBox');
+
+box.appendChild(element('h3','🎵 Your Musical Inspiration'));
+
+box.appendChild(element('p',
+'Curated recommendations for your theme, genre and mood.'));
+
+box.appendChild(element('div',
+'Music suitability is not verified. Review the exact recording, lyrics, meaning and studio rules before using any song. Instrumental music is prioritized for younger dancers. External music links require internet access.',
+'notice'));
+
+const used=new Set();
+
+const groups=categories.map(category=>{
+const section=element('div',undefined,'category');
+
+section.appendChild(element('h4',category));
+
+const list=element('div');
+section.appendChild(list);
+
+const more=element('button','Discover More '+category,'more');
+section.appendChild(more);
+
+box.appendChild(section);
+
+return {category,list,more};
+});
+
+function available(category){
+return shuffle(songs)
+.filter(song=>song.category===category)
+.filter(song=>!used.has(song.id))
+.filter(song=>filters.vocals==='Any'||
+song.vocals===filters.vocals)
+.sort((a,b)=>score(b,theme,filters)-score(a,theme,filters));
+}
+
+function addSongs(group,count){
+const matches=available(group.category).slice(0,count);
+
+matches.forEach(song=>{
+used.add(song.id);
+group.list.appendChild(createSongCard(song,theme,filters));
+});
+
+if(!matches.length&&!group.list.children.length){
+group.list.appendChild(element('p',
+'No songs in this category match your music preference.'));
+}
+
+if(!available(group.category).length){
+group.more.disabled=true;
+group.more.textContent='All available songs shown';
+}
+}
+
+groups.forEach(group=>{
+group.more.onclick=()=>addSongs(group,5);
+addSongs(group,5);
+});
+
+const allMore=element('button','✦ Discover More Songs','primary');
+
+allMore.onclick=()=>{
+groups.forEach(group=>addSongs(group,5));
+
+if(groups.every(group=>!available(group.category).length)){
+allMore.disabled=true;
+allMore.textContent='All available songs shown';
+}
+};
+
+if(groups.every(group=>!available(group.category).length)){
+allMore.disabled=true;
+allMore.textContent='All available songs shown';
+}
+
+box.appendChild(allMore);
+
+box.appendChild(element('p',
+'Library: '+songs.length+' curated tracks. Category labels are editorial selections. Strict vocal preferences may return fewer than 15 songs.'));
+
+parent.appendChild(box);
+}
+
+function generate(){
+const chosen=shuffle(ideas);
 const results=$('results');
+const filters=getFilters('theme');
+
 results.replaceChildren();
 
-const heading=document.createElement('h2');
-heading.textContent='Your Creative Concepts';
-results.appendChild(heading);
+results.appendChild(element('h2','Your Creative Concepts'));
 
-const note=document.createElement('p');
-note.textContent='Template-based inspiration preview. Adapt every concept to your dancers and requirements.';
-results.appendChild(note);
+results.appendChild(element('p',
+'Template-based inspiration. Adapt each concept to your dancers and requirements.'));
 
 chosen.slice(0,3).forEach((idea,i)=>{
-const card=document.createElement('article');
-card.className='result';
+const card=element('article',undefined,'result');
 
-const title=document.createElement('h3');
-title.textContent=(i+1)+'. '+idea[0];
-card.appendChild(title);
+card.appendChild(element('h3',(i+1)+'. '+idea[0]));
 
 const fields=[
 ['Story',idea[1]],
@@ -349,16 +774,47 @@ const fields=[
 ['Restrictions',val('restrictions')||'None specified']
 ];
 
-fields.forEach(([name,value])=>{
-const p=document.createElement('p');
-const b=document.createElement('strong');
-b.textContent=name+': ';
-p.appendChild(b);
-p.appendChild(document.createTextNode(value));
-card.appendChild(p);
-});
+fields.forEach(([name,value])=>field(card,name,value));
+
+const musicDetails=element('details');
+musicDetails.style.marginTop='18px';
+
+const summary=element('summary',
+'🎵 View Automatic Song Recommendations');
+
+musicDetails.appendChild(summary);
+
+renderMusic(
+musicDetails,
+idea[0]+' '+idea[1]+' '+idea[6]+' '+val('direction'),
+filters
+);
+
+if(i===0)musicDetails.open=true;
+
+card.appendChild(musicDetails);
 results.appendChild(card);
 });
+
+results.scrollIntoView({behavior:'smooth'});
+}
+
+function findMusic(){
+const results=$('musicResults');
+results.replaceChildren();
+
+const theme=val('musicTheme').trim()||'Open interpretation';
+
+const card=element('article',undefined,'result');
+
+card.appendChild(element('h2','Your Soundtrack'));
+field(card,'Theme',theme);
+field(card,'Genre',val('musicGenre'));
+field(card,'Mood',val('musicMood'));
+
+renderMusic(card,theme,getFilters('music'));
+
+results.appendChild(card);
 results.scrollIntoView({behavior:'smooth'});
 }
 
@@ -368,3 +824,4 @@ navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script>
 </body>
 </html>
+

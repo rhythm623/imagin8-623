@@ -1976,6 +1976,108 @@ document.querySelector('footer').innerHTML=
 
 // END OF v0.2.2 UPGRADE
 
+// ==========================================
+// IMAGIN8 623 v0.2.3
+// DIRECT MUSIC LINK EDITION
+// ==========================================
+
+const directAppleLinks = {
+
+'Walk This Way|Run-D.M.C.':
+'https://music.apple.com/us/song/254344996',
+
+'Concrete Schoolyard|Jurassic 5':
+'https://music.apple.com/us/song/1777704238',
+
+'They Reminisce Over You (T.R.O.Y.)|Pete Rock & C.L. Smooth':
+'https://music.apple.com/us/song/217509668',
+
+'Respiration|Black Star':
+'https://music.apple.com/us/song/1440800956'
+
+};
+
+// PRESERVE SMART LOOKUP AND FALLBACK
+
+const previousAppleLookup = openAppleTrack;
+
+// DIRECT LINK PRIORITY
+
+openAppleTrack = async function(song){
+
+if(navigator.onLine === false){
+
+showOfflineNotice();
+return;
+
+}
+
+const key = song.title + '|' + song.artist;
+
+const directURL = directAppleLinks[key];
+
+if(directURL && validAppleURL(directURL)){
+
+window.open(
+directURL,
+'_blank',
+'noopener,noreferrer'
+);
+
+return;
+
+}
+
+// USE SMART LOOKUP FOR OTHER SONGS
+
+return previousAppleLookup(song);
+
+};
+
+// DIRECT LINK INDICATOR
+
+const previousMusicCard = createSongCard;
+
+createSongCard = function(song,theme,filters){
+
+const card = previousMusicCard(
+song,theme,filters
+);
+
+const key = song.title + '|' + song.artist;
+
+if(directAppleLinks[key]){
+
+const indicator = element(
+'p',
+'✓ Direct Apple Music Link Available'
+);
+
+indicator.style.color = '#e4bb50';
+indicator.style.fontWeight = 'bold';
+indicator.style.fontSize = '12px';
+
+card.insertBefore(
+indicator,
+card.querySelector('.links')
+);
+
+}
+
+return card;
+
+};
+
+// UPDATE VERSION
+
+document.querySelector('footer').innerHTML =
+'IMAGIN8 623<br>'+
+'A PROJECT 623 CREATION<br>'+
+'v0.2.3 — Direct Music Link Edition';
+
+// END OF v0.2.3 UPGRADE
+
+
 
 if('serviceWorker' in navigator){
 navigator.serviceWorker.register('./sw.js').catch(()=>{});

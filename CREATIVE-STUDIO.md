@@ -1,5 +1,6 @@
-# Creative Studio Edition — v0.3.0 development
+# Creative Studio Edition — development v0.3.1
 Baseline: main c0a317e97cca4fc5652e70242f950e4c06190de4, unchanged.
-New: approved smoky stage artwork, compact mobile dashboard, bottom navigation, local Creative Vault, song/concept saving, choreography and costume template inspiration, formations (1–30 dancers), creative challenges, show routine notes, theme accents and JSON export.
-Existing music-library.js, PWA manifest and icon are retained. Creative tools are template-based, not AI calls. Vault is device-local only. No account, subscription, or cloud sync has been added.
-QA: Node syntax checks passed. Browser regression requires testing on actual browser; local Chromium binary was missing in the development environment. Music links require online access and teacher review.
+v0.3.0: approved stage artwork, mobile dashboard, navigation, local Vault, music/theme saving, choreography/costume/formation/challenge and show tools, theme accent.
+v0.3.1: theme direction relevance and fresh ideas, six additional original templates, search/filter/sort/favorite/edit, validated merge-based Vault restoration, responsive formation marker sizing and accessibility labels. New pure engine and automated unit regression suite.
+QA: node test-engine.cjs passes concept selection, all 150 formation combinations, Vault validation/deduplication/lookup/sorting, 127 music tracks and four direct links. All changed JS files and inline JS pass node --check. Full browser/device testing pending; local Chromium executable unavailable. No claim of live deployment.
+Preserved: music-library.js, original icon and manifest. Template-generated creative suggestions and local device storage only; no AI backend, authentication, subscriptions or cloud sync.

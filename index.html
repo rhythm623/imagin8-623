@@ -430,7 +430,13 @@ const ideas=[
 ['Unwritten','Creating your own future instead of following expectations','Modern instrumental with a changing rhythm','Unexpected transitions and directional changes','Black with gold accents','Begin with a closed shape and finish with a confident stance','freedom courage hope'],
 ['Rise Again','Finding resilience after a difficult experience','Gradual musical build with strong percussion','Low-level movement progressing toward elevation','Crimson and metallic silver','Begin grounded and finish standing tall','resilience strength courage'],
 ['A World of Wonder','Rediscovering curiosity and imagination','Playful instrumental with bright accents','Quick directional changes and expressive gestures','Bright colors with gold accents','Begin with curiosity and finish with an expansive shape','wonder joy discovery'],
-['Echoes','Exploring how memories influence the present','Piano and atmospheric textures','Repeated motifs with variations','Muted silver and blue','Begin with a signature gesture and return to it at the end','memory reflection nostalgia']
+['Echoes','Exploring how memories influence the present','Piano and atmospheric textures','Repeated motifs with variations','Muted silver and blue','Begin with a signature gesture and return to it at the end','memory reflection nostalgia'],
+['Paper Lanterns','Finding joy in small acts of kindness','Warm acoustic textures and gentle rhythmic lift','Small circular gestures evolving into expansive traveling steps','Amber and ivory','Begin with one illuminated shape and finish facing the audience','joy kindness friendship community'],
+['Clockwork City','Discovering individuality inside a precise mechanical world','Syncopated percussion and repeating rhythmic cells','Isolations, angular shapes and shifting canon','Steel gray with electric blue','Start in synchronized stillness and end with independent movement','time city individuality dramatic powerful'],
+['Wildflower','Growing wherever life plants you','Organic textures that gradually build','Floor pathways, unfolding reaches and contrasting levels','Forest green and soft lavender','Begin low and end with a lifted line','growth nature resilience inspirational'],
+['The Unseen Door','Stepping into a mysterious new world','Minimal atmospheric sound and sudden rhythmic accents','Directional changes, suspenseful pauses and spirals','Midnight blue and silver','Start with a closed pathway and end in an unexpected direction','mystery discovery wonder dramatic'],
+['One Beat Apart','Learning to listen and work as a team','Layered percussion with repeated call and response','Contrasting motifs that resolve into a shared phrase','Black and warm copper','Begin with contrasting groups and converge into unison','teamwork friendship connection powerful'],
+['Little Victories','Celebrating progress instead of perfection','Bright melodic rhythms with playful percussion','Repeated small motifs that grow into energetic traveling passages','Gold and coral','Begin with a tiny gesture and finish with celebration','joy playful celebration hope']
 ];
 
 // Curated music library.
@@ -686,7 +692,8 @@ parent.appendChild(box);
 }
 
 function generate(){
-const chosen=shuffle(ideas);
+const chosen=window.IMAGIN8Studio ? window.IMAGIN8Studio.chooseConcepts(ideas,val('direction'),val('mood'),val('mode'),window.imagin8SeenThemes || new Set()) : shuffle(ideas);
+if(window.IMAGIN8Studio){window.imagin8SeenThemes=window.imagin8SeenThemes||new Set();chosen.forEach(idea=>window.imagin8SeenThemes.add(idea[0]));if(window.imagin8SeenThemes.size>=ideas.length)window.imagin8SeenThemes.clear();}
 const results=$('results');
 const filters=getFilters('theme');
 
@@ -1933,6 +1940,7 @@ if('serviceWorker' in navigator){
 navigator.serviceWorker.register('./sw.js').catch(()=>{});
 }
 </script>
+<script src="studio-engine.js"></script>
 <script src="studio.js"></script>
 </body>
 </html>

@@ -4,7 +4,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#170609">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
@@ -144,6 +144,7 @@ border-top:1px solid #8b6633;
 .category{margin-top:20px}
 summary{cursor:pointer;color:#e4bb50}
 </style>
+<link rel="stylesheet" href="studio.css">
 </head>
 <body>
 
@@ -1932,6 +1933,7 @@ if('serviceWorker' in navigator){
 navigator.serviceWorker.register('./sw.js').catch(()=>{});
 }
 </script>
+<script src="studio.js"></script>
 </body>
 </html>
 
